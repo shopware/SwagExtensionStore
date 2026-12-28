@@ -141,12 +141,16 @@
                     }
                 }
 
-                .mt-field {
-                    .mt-field__label {
-                        color: var(--color-text-secondary-default);
-                        margin-left: 8px;
-                    }
+                .mt-field .mt-field__label {
+                    color: var(--color-text-secondary-default);
+                    line-height: var(--font-line-height-xs);
+                    margin-left: 8px;
                 }
+            }
+
+            &-item--data-sharing .mt-field__checkbox {
+                align-self: start;
+                margin-block-start: calc((var(--font-line-height-xs) - var(--scale-size-16)) / 2);
             }
         }
     }

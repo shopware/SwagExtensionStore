@@ -6,10 +6,10 @@ namespace SwagExtensionStore\Controller;
 
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Log\Package;
-use Shopware\Core\Framework\Store\Struct\CartStruct;
 use Shopware\Core\Framework\Validation\DataBag\RequestDataBag;
 use SwagExtensionStore\Exception\ExtensionStoreException;
 use SwagExtensionStore\Services\LicenseService;
+use SwagExtensionStore\Struct\ExtensionStoreCartStruct;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -52,7 +52,7 @@ class LicenseController
     public function orderCart(RequestDataBag $bag, Context $context): Response
     {
         try {
-            $cart = CartStruct::fromArray($bag->all());
+            $cart = ExtensionStoreCartStruct::fromArray($bag->all());
         } catch (\TypeError $e) {
             throw ExtensionStoreException::invalidExtensionCart($e->getMessage());
         }

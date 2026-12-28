@@ -15,6 +15,7 @@
                     :cart="cart"
                     :payment-means="paymentMeans"
                     :permissions-accepted="permissionsAccepted"
+                    :data-sharing-consent="dataSharingConsent"
                     :toc-accepted="tocAccepted"
                     :install-after-purchase="installAfterPurchase"
                     :is-demo-shop="isDemoShop"
@@ -22,6 +23,7 @@
                     @update:modal-view="view = $event"
                     @update:toc-accepted="tocAccepted = $event"
                     @update:permissions-accepted="permissionsAccepted = $event"
+                    @update:data-sharing-consent="updateDataSharingConsent($event)"
                     @update:install-after-purchase="updateInstallAfterPurchase"
                 />
                 <sw-extension-store-purchase-confirmation-permissions

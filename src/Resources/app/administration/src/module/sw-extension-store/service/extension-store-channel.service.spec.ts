@@ -536,6 +536,57 @@ describe('SwagExtensionStore/module/sw-extension-store/service/extension-store-c
         });
     });
 
+    describe('data sharing consent', () => {
+        const confirmPurchaseWithConsent = async (accepted?: boolean) => {
+            service.register();
+            await performHandshake();
+
+            const channelHandler = handleMock.mock.calls[0][1] as (data: unknown) => Promise<unknown>;
+            await channelHandler(purchaseActionData);
+
+            const store = extensionStorePurchaseConfirmationStore();
+            if (accepted !== undefined) {
+                store.updateDataSharingConsent(accepted);
+            }
+
+            await store.onConfirm!();
+        };
+
+        it.each([
+            { choice: true, expected: true },
+            { choice: false, expected: false },
+            { choice: undefined, expected: false },
+        ])('should submit consent $expected for a participating extension with choice $choice', async ({ choice, expected }) => {
+            extensionStoreLicensesService.newCart.mockResolvedValue({
+                data: {
+                    ...buildCart(),
+                    positions: buildCart().positions.map((position) => ({
+                        ...position,
+                        extension: { ...position.extension, dataSharingEnabled: true },
+                        dataSharingConsent: null,
+                    })),
+                },
+            });
+
+            await confirmPurchaseWithConsent(choice);
+
+            expect(extensionStoreLicensesService.orderCart).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    positions: [expect.objectContaining({ dataSharingConsent: expected })],
+                }),
+            );
+        });
+
+        it('should not stamp a consent for an extension without data sharing', async () => {
+            await confirmPurchaseWithConsent(true);
+
+            const [payload] = extensionStoreLicensesService.orderCart.mock.calls[0] as [ExtensionStoreBasket];
+
+            // Positions without the flag keep the key omitted, so the server default applies.
+            expect(payload.positions[0]).not.toHaveProperty('dataSharingConsent');
+        });
+    });
+
     describe('failing purchase', () => {
         it('should not request a reload when the order fails', async () => {
             extensionStoreLicensesService.orderCart.mockRejectedValue({

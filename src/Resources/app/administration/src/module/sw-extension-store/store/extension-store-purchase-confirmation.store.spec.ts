@@ -351,4 +351,60 @@ describe('SwagExtensionStore/module/sw-extension-store/store/extension-store-pur
             expect(store.isFailedOnBasketCreation).toBe(false);
         });
     });
+
+    describe('updateDataSharingConsent', () => {
+        const dataSharingCart = {
+            positions: [
+                {
+                    extension: {
+                        id: 'extension-id',
+                        name: 'SwagApp',
+                        dataSharingEnabled: true,
+                    },
+                    netPrice: 19.99,
+                    taxRate: 19,
+                    firstMonthFree: false,
+                    discountAppliesForMonths: null,
+                    pseudoPrice: 19.99,
+                },
+            ],
+        } as unknown as ExtensionStoreBasket;
+
+        const openModalWithDataSharingCart = () => {
+            extensionStorePurchaseConfirmationStore().openModal({
+                cart: dataSharingCart,
+                paymentMeans: [],
+                isCompatible: true,
+                onConfirm: (): Promise<PurchaseConfirmationOnConfirmCallbackResult> => Promise.resolve({ success: true }),
+                onCancel: jest.fn(),
+            });
+        };
+
+        it('should stamp the choice onto every position of an extension with data sharing enabled', () => {
+            openModalWithDataSharingCart();
+
+            const store = extensionStorePurchaseConfirmationStore();
+
+            store.updateDataSharingConsent(true);
+
+            // The pending order submits the same cart object, so the choice must be visible there directly.
+            expect(dataSharingCart.positions[0]).toHaveProperty('dataSharingConsent', true);
+
+            store.updateDataSharingConsent(false);
+
+            expect(dataSharingCart.positions[0]).toHaveProperty('dataSharingConsent', false);
+        });
+
+        it('should not touch positions of extensions without data sharing', () => {
+            openModalWith({ success: true });
+
+            const store = extensionStorePurchaseConfirmationStore();
+
+            store.updateDataSharingConsent(true);
+
+            // The default fixture cart reports no `dataSharingEnabled` flag.
+            expect(cart.positions[0]).not.toHaveProperty('dataSharingConsent');
+            expect(store.cartData?.positions[0]).not.toHaveProperty('dataSharingConsent');
+        });
+    });
 });

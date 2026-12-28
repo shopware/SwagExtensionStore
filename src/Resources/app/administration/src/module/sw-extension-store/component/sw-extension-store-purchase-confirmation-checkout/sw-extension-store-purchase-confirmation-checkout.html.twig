@@ -165,6 +165,33 @@
                         </template>
                     </mt-checkbox>
                 </div>
+
+                <div
+                    v-if="dataSharingEnabled"
+                    class="sw-extension-store-purchase-confirmation__checkout-toc-checkboxes-item sw-extension-store-purchase-confirmation__checkout-toc-checkboxes-item--data-sharing"
+                >
+                    <mt-checkbox
+                        v-model="dataSharingConsent"
+                        :disabled="isLoading"
+                        :checked="dataSharingConsent"
+                        @update:checked="onDataSharingConsentChange"
+                    >
+                        <template #label>
+                            <i18n-t keypath="sw-extension-store.purchase-confirmation.checkout.toc.checkboxes.dataSharing.text" tag="span">
+                                <template #link>
+                                    <mt-link
+                                        :to="$t('sw-extension-store.purchase-confirmation.checkout.toc.checkboxes.dataSharing.url')"
+                                        target="_blank"
+                                        type="external"
+                                        data-analytics-source="SwagExtensionStore"
+                                    >
+                                        {{ $t('sw-extension-store.purchase-confirmation.checkout.toc.checkboxes.dataSharing.link') }}
+                                    </mt-link>
+                                </template>
+                            </i18n-t>
+                        </template>
+                    </mt-checkbox>
+                </div>
             </div>
             {% endblock %}
         </div>

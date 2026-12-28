@@ -130,6 +130,7 @@ export default Shopware.Store.register('extensionStorePurchaseConfirmation', {
 
             this.purchaseId += 1;
             this.cartData = data.cart;
+            this.updateDataSharingConsent(false);
             this.paymentMeansData = data.paymentMeans;
             this.isCompatible = data.isCompatible;
             this.onConfirm = data.onConfirm;
@@ -187,6 +188,19 @@ export default Shopware.Store.register('extensionStorePurchaseConfirmation', {
             }
 
             this.isLoading = false;
+        },
+
+        updateDataSharingConsent(accepted: boolean): void {
+            if (!this.cartData) {
+                return;
+            }
+
+            // The positions are updated in place, so the pending order always submits the latest choice.
+            this.cartData.positions.forEach((position) => {
+                if (position.extension?.dataSharingEnabled === true) {
+                    position.dataSharingConsent = accepted;
+                }
+            });
         },
 
         cancel(): void {
