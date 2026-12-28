@@ -83,6 +83,11 @@
                         "permissions": {
                             "text": "Ich bin mir bewusst, dass diese Erweiterung weitere Berechtigungen benötigt.",
                             "link": "Berechtigungen anzeigen"
+                        },
+                        "dataSharing": {
+                            "text": "Ich bin damit einverstanden, dass die shopware AG meine Daten (E‑Mail‑Adresse, Telefonnummer, Unternehmensname, Vor‑ und Nachname, Shop‑URL, Land/Sprache sowie Informationen zu den gebuchten Erweiterungen) an die Softwareanbieter (SEP oder STP) der von mir bestellten Erweiterungen übermittelt und dass die jeweiligen Softwareanbieter mich per E‑Mail oder telefonisch kontaktieren, um mich über ihre Produkte, Dienstleistungen und Veranstaltungen zu informieren. Die Einwilligung ist freiwillig, für die Bestellung nicht erforderlich und kann jederzeit mit Wirkung für die Zukunft widerrufen werden (z. B. über den Abmeldelink in E‑Mails oder gegenüber dem jeweiligen Softwareanbieter). Der Widerruf berührt die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung nicht. Informationen zur Verarbeitung meiner personenbezogenen Daten durch die shopware AG finden sich im {link}.",
+                            "link": "Datenschutzhinweis",
+                            "url": "https://www.shopware.com/de/datenschutz/website/"
                         }
                     }
                 },

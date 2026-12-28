@@ -17,6 +17,7 @@ export default Shopware.Component.wrapComponentConfig({
             view: 'checkout' as ModalView,
             tocAccepted: false,
             permissionsAccepted: false,
+            dataSharingConsent: false,
         };
     },
 
@@ -70,12 +71,18 @@ export default Shopware.Component.wrapComponentConfig({
             this.view = 'checkout';
             this.tocAccepted = false;
             this.permissionsAccepted = false;
+            this.dataSharingConsent = false;
         },
 
         onModalChange(value: boolean) {
             if (!value) {
                 extensionStorePurchaseConfirmationStore().cancel();
             }
+        },
+
+        updateDataSharingConsent(accepted: boolean) {
+            this.dataSharingConsent = accepted;
+            extensionStorePurchaseConfirmationStore().updateDataSharingConsent(accepted);
         },
 
         updateInstallAfterPurchase(value: boolean) {

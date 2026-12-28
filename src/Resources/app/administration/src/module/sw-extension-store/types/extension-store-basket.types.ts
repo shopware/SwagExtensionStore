@@ -37,6 +37,7 @@ type ExtensionStoreBasketExtension = {
     producer: ExtensionStoreBasketExtensionProducer;
     permissions: Record<string, ExtensionStoreBasketExtensionPermission[]>;
     domains: string[];
+    dataSharingEnabled?: boolean;
 };
 
 type ExtensionStoreBasketVariant = {
@@ -57,6 +58,7 @@ type ExtensionStoreBasketPosition = {
     pseudoPrice: number | null;
     discountAppliesForMonths: number | null;
     legalText: string | null;
+    dataSharingConsent?: boolean | null;
 };
 
 type ExtensionStoreBasketPayment = {

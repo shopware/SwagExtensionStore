@@ -83,6 +83,11 @@
                         "permissions": {
                             "text": "I am aware that this extension needs additional permissions.",
                             "link": "Show permissions"
+                        },
+                        "dataSharing": {
+                            "text": "I agree that shopware AG may transmit my data (email address, telephone number, company name, first and last name, shop URL, country/language, and information on the extensions I have ordered) to the Software Provider (SEP or STP) of the extension I have ordered and that the Software Provider may contact me by email or telephone to inform me about their products, services, and events. Consent is voluntary, is not required for placing an order, and may be withdrawn at any time with effect for the future (e.g., via the unsubscribe link in emails or by contacting the respective Software Provider). The withdrawal does not affect the lawfulness of processing based on consent before its withdrawal. Information on the processing of my personal data by shopware AG can be found in the {link}.",
+                            "link": "privacy notice",
+                            "url": "https://www.shopware.com/en/privacy/website/"
                         }
                     }
                 },

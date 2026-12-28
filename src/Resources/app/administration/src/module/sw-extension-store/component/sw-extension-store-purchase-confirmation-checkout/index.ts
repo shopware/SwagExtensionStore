@@ -29,6 +29,10 @@ export default Shopware.Component.wrapComponentConfig({
             type: Boolean,
             required: true,
         },
+        dataSharingConsent: {
+            type: Boolean,
+            required: true,
+        },
         installAfterPurchase: {
             type: Boolean,
             required: true,
@@ -47,6 +51,7 @@ export default Shopware.Component.wrapComponentConfig({
         'update:modal-view',
         'update:toc-accepted',
         'update:permissions-accepted',
+        'update:data-sharing-consent',
         'update:install-after-purchase',
     ],
 
@@ -123,6 +128,10 @@ export default Shopware.Component.wrapComponentConfig({
 
         extensionHasPermissionsOrDomains() {
             return this.extensionHasPermissions || this.extensionHasDomains;
+        },
+
+        dataSharingEnabled() {
+            return this.position?.extension?.dataSharingEnabled === true;
         },
 
         isDiscounted() {
@@ -268,6 +277,10 @@ export default Shopware.Component.wrapComponentConfig({
 
         onPermissionsAcceptedChange(value: boolean) {
             this.$emit('update:permissions-accepted', value);
+        },
+
+        onDataSharingConsentChange(value: boolean) {
+            this.$emit('update:data-sharing-consent', value);
         },
 
         showPermissions() {

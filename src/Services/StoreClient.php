@@ -11,6 +11,7 @@ use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\Framework\Store\Authentication\AbstractStoreRequestOptionsProvider;
 use Shopware\Core\Framework\Store\Struct\CartStruct;
 use SwagExtensionStore\Exception\ExtensionStoreException;
+use SwagExtensionStore\Struct\ExtensionStoreCartStruct;
 use SwagExtensionStore\Struct\InAppPurchaseCartPositionStruct;
 use SwagExtensionStore\Struct\InAppPurchaseCartStruct;
 use SwagExtensionStore\Struct\InAppPurchaseCollection;
@@ -60,7 +61,7 @@ class StoreClient
             throw ExtensionStoreException::createStoreApiExceptionFromClientError($e);
         }
 
-        return CartStruct::fromArray(json_decode((string) $response->getBody(), true));
+        return ExtensionStoreCartStruct::fromArray(json_decode((string) $response->getBody(), true));
     }
 
     public function orderCart(CartStruct $cartStruct, Context $context): void
